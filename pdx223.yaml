@@ -6,5 +6,9 @@ images:
   - vbmeta
   - super_empty
 
-build:
-  type: "user"
+picks:
+  # audiopolicy: Soong flag to prefer BUILTIN_MIC on CAMCORDER
+  - id: 12907
+
+  # sm8450-common: Prefer BUILTIN_MIC in audiopolicy on CAMCORDER
+  - id: 12935
