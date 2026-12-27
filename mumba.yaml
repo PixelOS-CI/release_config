@@ -1,0 +1,7 @@
+images:
+  - boot
+  - dtbo
+  - init_boot
+  - recovery
+  - vendor_boot
+  - super_empty
