@@ -17,6 +17,8 @@ jobs:
 
       - name: Sync device YAML files
         run: python3 .github/scripts/sync_release_configs.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Commit changes
         run: |

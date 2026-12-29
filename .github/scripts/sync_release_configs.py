@@ -3,7 +3,7 @@
 import json
 import os
 import re
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 
 REPOSITORY = "PixelOS-AOSP/official_devices"
@@ -13,16 +13,21 @@ TEMPLATE = 'build:\n  type: "user"\n'
 def main():
     root = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
 
-    with urlopen(f"https://api.github.com/repos/{REPOSITORY}") as response:
-        branch = json.load(response)["default_branch"]
-
-    with urlopen(
-        f"https://raw.githubusercontent.com/{REPOSITORY}/refs/heads/{branch}/API/devices.json"
-    ) as response:
-        devices = json.load(response)["devices"]
+    request = Request(
+        f"https://api.github.com/repos/{REPOSITORY}/contents/API/devices",
+        headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"},
+    )
+    with urlopen(request) as response:
+        entries = json.load(response)
 
     wanted = set()
-    for device in devices:
+    for entry in entries:
+        if not entry["name"].endswith(".json"):
+            continue
+
+        with urlopen(entry["download_url"]) as response:
+            device = json.load(response)
+
         if device.get("active") is not True:
             continue
 
