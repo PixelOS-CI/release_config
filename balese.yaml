@@ -1,0 +1,11 @@
+images:
+  - boot
+  - dtbo
+  - init_boot
+  - recovery
+  - super_empty
+  - vbmeta
+  - vendor_boot
+
+build:
+  type: "userdebug"
